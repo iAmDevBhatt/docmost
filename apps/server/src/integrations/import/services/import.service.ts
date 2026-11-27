@@ -170,7 +170,7 @@ export class ImportService {
     let DocxImportModule: any;
     try {
       // eslint-disable-next-line @typescript-eslint/no-require-imports
-      DocxImportModule = require('./../../../ee/document-import/docx-import.service');
+      DocxImportModule = require('./../../../self-hosted/document-import/docx-import.service');
     } catch (err) {
       this.logger.error(
         'DOCX import requested but EE module not bundled in this build',
@@ -206,7 +206,7 @@ export class ImportService {
     let PdfImportModule: any;
     try {
       // eslint-disable-next-line @typescript-eslint/no-require-imports
-      PdfImportModule = require('./../../../ee/document-import/pdf-import.service');
+      PdfImportModule = require('./../../../self-hosted/document-import/pdf-import.service');
     } catch (err) {
       this.logger.error(
         'PDF import requested but EE module not bundled in this build',

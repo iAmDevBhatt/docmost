@@ -4,6 +4,7 @@ import useUserRole from "@/hooks/use-user-role.tsx";
 import { useTranslation } from "react-i18next";
 import EnableAiSearch from "@/ee/ai/components/enable-ai-search.tsx";
 import EnableGenerativeAi from "@/ee/ai/components/enable-generative-ai.tsx";
+import AiProviderSettings from "@/self-hosted/ai/ai-provider-settings.tsx";
 import EnableAiChat from "@/ee/ai-chat/components/enable-ai-chat.tsx";
 import AiChatReadOnly from "@/ee/ai-chat/components/ai-chat-read-only.tsx";
 import AiChatWorkspaceKnowledgeOnly from "@/ee/ai-chat/components/ai-chat-workspace-knowledge-only.tsx";
@@ -64,6 +65,7 @@ export default function AiSettings() {
           )}
 
           <Stack gap="md">
+            <AiProviderSettings />
             <EnableAiSearch />
             <EnableGenerativeAi />
             <EnableAiChat />

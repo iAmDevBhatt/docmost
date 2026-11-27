@@ -38,6 +38,8 @@ export interface IWorkspace {
   defaultPageEditMode?: string;
   defaultLocale?: string;
   isScimEnabled?: boolean;
+  aiProviderBaseUrl?: string;
+  aiProviderModel?: string;
 }
 
 export interface IWorkspaceSettings {
@@ -64,6 +66,8 @@ export interface IWorkspaceAiSettings {
   chat?: boolean;
   chatReadOnly?: boolean;
   chatWorkspaceKnowledgeOnly?: boolean;
+  providerBaseUrl?: string;
+  providerModel?: string;
 }
 
 export interface IWorkspaceSharingSettings {

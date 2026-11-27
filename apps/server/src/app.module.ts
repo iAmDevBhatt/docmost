@@ -36,9 +36,9 @@ import { EncryptionModule } from './integrations/encryption/encryption.module';
 const enterpriseModules = [];
 try {
   // eslint-disable-next-line @typescript-eslint/no-require-imports
-  if (require('./ee/ee.module')?.EeModule) {
+  if (require('./self-hosted/ee.module')?.EeModule) {
     // eslint-disable-next-line @typescript-eslint/no-require-imports
-    enterpriseModules.push(require('./ee/ee.module')?.EeModule);
+    enterpriseModules.push(require('./self-hosted/ee.module')?.EeModule);
   }
 } catch (err) {
   if (process.env.CLOUD === 'true') {

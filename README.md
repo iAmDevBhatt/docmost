@@ -35,6 +35,25 @@ To get started with Docmost, please refer to our [documentation](https://docmost
 <img alt="editor" src="https://docmost.com/screenshots/editor.png" width="70%">
 </p>
 
+### This fork
+
+This is DJ's personal self-hosted build. On top of stock Docmost, it adds working,
+self-built implementations of a few features the Enterprise Edition normally
+gates behind a paid license:
+
+- API keys
+- PDF/DOCX import
+- Full-text search over attachments
+- AI text actions, pointed at a self-hosted OpenAI-compatible endpoint (Ollama, llama.cpp, etc.) via configurable base URL/model in workspace settings
+- An MCP server (`/mcp`), authenticated with a normal Docmost API key
+
+None of this uses or copies Docmost's actual closed-source EE code — it's
+original code written against the same integration points the open-source
+code already expects. See [`AGENTS.md`](AGENTS.md) for how it works and what's
+built. This code lives under `apps/server/src/self-hosted/` and
+`apps/client/src/self-hosted/`, not `apps/server/src/ee/`/`apps/client/src/ee/`
+(the Enterprise-licensed paths below) — see `AGENTS.md` for why.
+
 ### License
 Docmost core is licensed under the open-source AGPL 3.0 license.  
 Enterprise features are available under an enterprise license (Enterprise Edition).  

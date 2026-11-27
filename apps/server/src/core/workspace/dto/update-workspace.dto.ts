@@ -99,4 +99,12 @@ export class UpdateWorkspaceDto extends PartialType(CreateWorkspaceDto) {
   @IsOptional()
   @IsBoolean()
   enforceMcpOauth: boolean;
+
+  @IsOptional()
+  @IsString()
+  aiProviderBaseUrl: string;
+
+  @IsOptional()
+  @IsString()
+  aiProviderModel: string;
 }

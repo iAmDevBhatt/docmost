@@ -542,6 +542,34 @@ export class WorkspaceService {
         );
       }
 
+      if (typeof updateWorkspaceDto.aiProviderBaseUrl !== 'undefined') {
+        const prev = settingsBefore?.ai?.providerBaseUrl ?? '';
+        if (prev !== updateWorkspaceDto.aiProviderBaseUrl) {
+          before.aiProviderBaseUrl = prev;
+          after.aiProviderBaseUrl = updateWorkspaceDto.aiProviderBaseUrl;
+        }
+        await this.workspaceRepo.updateAiSettings(
+          workspaceId,
+          'providerBaseUrl',
+          updateWorkspaceDto.aiProviderBaseUrl,
+          trx,
+        );
+      }
+
+      if (typeof updateWorkspaceDto.aiProviderModel !== 'undefined') {
+        const prev = settingsBefore?.ai?.providerModel ?? '';
+        if (prev !== updateWorkspaceDto.aiProviderModel) {
+          before.aiProviderModel = prev;
+          after.aiProviderModel = updateWorkspaceDto.aiProviderModel;
+        }
+        await this.workspaceRepo.updateAiSettings(
+          workspaceId,
+          'providerModel',
+          updateWorkspaceDto.aiProviderModel,
+          trx,
+        );
+      }
+
       if (typeof updateWorkspaceDto.disablePublicSharing !== 'undefined') {
         const prev = settingsBefore?.sharing?.disabled ?? false;
         if (prev !== updateWorkspaceDto.disablePublicSharing) {
@@ -742,6 +770,8 @@ export class WorkspaceService {
       delete updateWorkspaceDto.restrictApiToAdmins;
       delete updateWorkspaceDto.aiSearch;
       delete updateWorkspaceDto.generativeAi;
+      delete updateWorkspaceDto.aiProviderBaseUrl;
+      delete updateWorkspaceDto.aiProviderModel;
       delete updateWorkspaceDto.disablePublicSharing;
       delete updateWorkspaceDto.disableExport;
       delete updateWorkspaceDto.allowPublicSpaces;

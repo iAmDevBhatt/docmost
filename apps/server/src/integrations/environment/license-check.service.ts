@@ -16,7 +16,7 @@ export class LicenseCheckService {
 
     try {
       // eslint-disable-next-line @typescript-eslint/no-require-imports
-      const LicenseModule = require('../../ee/licence/license.service');
+      const LicenseModule = require('../../self-hosted/licence/license.service');
       const licenseService = this.moduleRef.get(LicenseModule.LicenseService, {
         strict: false,
       });
@@ -39,7 +39,7 @@ export class LicenseCheckService {
 
     try {
       // eslint-disable-next-line @typescript-eslint/no-require-imports
-      const LicenseModule = require('../../ee/licence/license.service');
+      const LicenseModule = require('../../self-hosted/licence/license.service');
       const licenseService = this.moduleRef.get(LicenseModule.LicenseService, {
         strict: false,
       });
@@ -52,7 +52,7 @@ export class LicenseCheckService {
   getFeatures(licenseKey: string): string[] {
     try {
       // eslint-disable-next-line @typescript-eslint/no-require-imports
-      const LicenseModule = require('../../ee/licence/license.service');
+      const LicenseModule = require('../../self-hosted/licence/license.service');
       const licenseService = this.moduleRef.get(LicenseModule.LicenseService, {
         strict: false,
       });
@@ -87,7 +87,7 @@ export class LicenseCheckService {
   private getLicenseType(licenseKey: string): string | null {
     try {
       // eslint-disable-next-line @typescript-eslint/no-require-imports
-      const LicenseModule = require('../../ee/licence/license.service');
+      const LicenseModule = require('../../self-hosted/licence/license.service');
       const licenseService = this.moduleRef.get(LicenseModule.LicenseService, {
         strict: false,
       });
